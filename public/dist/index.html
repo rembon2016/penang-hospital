@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediSata+ — Berobat ke Malaysia Lebih Mudah</title>
+  <meta name="description" content="Dapatkan rekomendasi dokter & rumah sakit terbaik di Malaysia dengan biaya terjangkau. Buat janji, cek jadwal, dan minta perkiraan biaya—semuanya dalam satu tempat."/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", "sans-serif"],
+          },
+          colors: {
+            brand: {
+              50: '#e9fbf9',
+              100: '#c9f6f0',
+              200: '#96eee3',
+              300: '#5de2d3',
+              400: '#2dd3c0',
+              500: '#13b6a4',
+              600: '#0e9286',
+              700: '#0f756d',
+              800: '#115e59',
+              900: '#0f4a46',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(2, 132, 199, 0.12)',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .glass { background: rgba(255,255,255,.08); backdrop-filter: blur(12px); }
+    .dot { position: absolute; border-radius: 9999px; opacity:.2; filter: blur(24px); }
+    /* Floating chat animation */
+    .chat-hidden { transform: translateY(16px) scale(.98); opacity: 0; pointer-events: none; }
+    .chat-show { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body class="font-sans text-slate-800">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-2">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-white font-bold">M+</span>
+          <span class="font-semibold">MediSata+</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-8 text-sm">
+          <a href="#spesialis" class="hover:text-brand-600">Spesialis</a>
+          <a href="#layanan" class="hover:text-brand-600">Layanan</a>
+          <a href="#testimoni" class="hover:text-brand-600">Testimoni</a>
+          <a href="#mitra" class="hover:text-brand-600">Mitra</a>
+        </nav>
+        <div class="hidden md:flex items-center gap-3">
+          <a href="#form" class="px-4 py-2 rounded-xl border border-slate-300 hover:border-brand-500">Tanya Admin</a>
+          <a href="#form" class="px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-soft">Butuh Rekomendasi?</a>
+        </div>
+        <button id="menuBtn" class="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-xl border border-slate-200" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path fill-rule="evenodd" d="M3.75 5.25A.75.75 0 0 1 4.5 4.5h15a.75.75 0 0 1 0 1.5h-15a.75.75 0 0 1-.75-.75Zm0 7.5a.75.75 0 0 1 .75-.75h15a.75.75 0 0 1 0 1.5h-15a.75.75 0 0 1-.75-.75Zm.75 6.75a.75.75 0 0 0 0 1.5h15a.75.75 0 0 0 0-1.5h-15Z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+      <div id="mobileNav" class="md:hidden hidden pb-4">
+        <div class="flex flex-col gap-2 text-sm">
+          <a href="#spesialis" class="py-2">Spesialis</a>
+          <a href="#layanan" class="py-2">Layanan</a>
+          <a href="#testimoni" class="py-2">Testimoni</a>
+          <a href="#mitra" class="py-2">Mitra</a>
+          <a href="#form" class="py-2 font-medium text-brand-700">Butuh Rekomendasi?</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-brand-600 via-brand-500 to-brand-400"></div>
+    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 24px 24px;"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div class="text-white">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase bg-white/10 px-3 py-1 rounded-full mb-4">Healthcare Travel • Malaysia</span>
+          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Dapatkan Layanan Medis Kelas Dunia dengan <span class="text-brand-50">Biaya Terjangkau</span> di Malaysia</h1>
+          <p class="mt-4 text-white/90 max-w-xl">Kami bantu dari rekomendasi dokter terbaik, estimasi biaya berobat, pembuatan janji, hingga pengurusan akomodasi. Fokus Anda hanya pada kesembuhan.</p>
+
+          <!-- Search / Select -->
+          <div class="mt-8 bg-white rounded-2xl p-3 shadow-soft max-w-2xl">
+            <form class="grid md:grid-cols-3 gap-3" onsubmit="event.preventDefault()">
+              <div class="col-span-2">
+                <label class="text-xs font-medium text-slate-600">Pilih Kebutuhan</label>
+                <input type="text" placeholder="Cari penyakit/dokter (contoh: jantung, ortopedi)" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-400 focus:outline-none">
+              </div>
+              <div>
+                <label class="text-xs font-medium text-slate-600">Kota Tujuan</label>
+                <select class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-400">
+                  <option>Kuala Lumpur</option>
+                  <option>Penang</option>
+                  <option>Johor Bahru</option>
+                  <option>Melaka</option>
+                </select>
+              </div>
+              <div class="md:col-span-3">
+                <!-- Chat Admin button removed as requested -->
+                <button type="submit" class="w-full md:w-auto px-5 py-3 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700">Cari Rekomendasi</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="mt-6 flex items-center gap-6 text-sm text-white/90">
+            <div class="flex items-center gap-2"><span class="inline-block h-2 w-2 rounded-full bg-emerald-300"></span> Layanan 100% Bebas Biaya</div>
+            <div class="flex items-center gap-2"><span class="inline-block h-2 w-2 rounded-full bg-emerald-300"></span> Respon cepat & transparan</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="relative">
+            <div class="dot -top-10 -left-10 w-40 h-40 bg-teal-200"></div>
+            <div class="dot -bottom-8 -right-12 w-48 h-48 bg-cyan-200"></div>
+            <!-- HERO IMAGE REPLACED -->
+            <img
+              alt="Rumah sakit terbaik di Kuala Lumpur"
+              src="https://www.ihhmalaysia-international.com/images/ihhinternationallibraries/articles/best-hospital-kl-banner.webp?sfvrsn=3e03894_5"
+              class="relative rounded-3xl shadow-2xl ring-1 ring-white/50 object-cover w-full h-[380px] md:h-[460px]"/>
+            <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl p-4 shadow-soft w-64">
+              <p class="text-xs text-slate-500">Kepuasan Pasien</p>
+              <div class="flex items-end gap-2 mt-1">
+                <p class="text-3xl font-bold text-slate-800">98%</p>
+                <p class="text-xs text-slate-500 mb-1">(dari 3,500+ ulasan)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Spesialis -->
+  <section id="spesialis" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Ekosistem Keunggulan Klinis</h2>
+          <p class="mt-2 text-slate-600 max-w-2xl">Temukan perawatan kelas dunia di pusat-pusat unggulan Malaysia. Pilih spesialisasi untuk melihat dokter, prosedur, dan estimasi biaya.</p>
+        </div>
+        <a href="#" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 hover:border-brand-500">Lihat Semua</a>
+      </div>
+
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Card 1 -->
+        <div class="p-5 rounded-2xl border border-slate-200 hover:shadow-soft transition bg-white">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl bg-brand-50 grid place-items-center">
+              <svg class="w-5 h-5 text-brand-700" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7v3.09A8 8 0 0 0 3 16a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5 8 8 0 0 0-2-3.91V9a7 7 0 0 0-7-7Z"/></svg>
+            </div>
+            <div>
+              <p class="font-semibold">Jantung</p>
+              <p class="text-xs text-slate-500">Cardiac Care</p>
+            </div>
+          </div>
+          <ul class="mt-4 text-sm text-slate-600 list-disc ml-5 space-y-1">
+            <li>Angiografi & Stent</li>
+            <li>Bypass Jantung</li>
+            <li>Check-up Kardio</li>
+          </ul>
+          <button class="mt-4 w-full py-2 rounded-xl bg-slate-100 hover:bg-brand-100 text-slate-700 hover:text-brand-800">Lihat Dokter</button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="p-5 rounded-2xl border border-slate-200 hover:shadow-soft transition bg-white">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl bg-brand-50 grid place-items-center">
+              <svg class="w-5 h-5 text-brand-700" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9Zm0 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm0 11a6 6 0 0 1-4.95-2.57c.02-1.65 3.3-2.56 4.95-2.56s4.93.91 4.95 2.56A6 6 0 0 1 12 18Z"/></svg>
+            </div>
+            <div>
+              <p class="font-semibold">Ortopedi</p>
+              <p class="text-xs text-slate-500">Tulang & Sendi</p>
+            </div>
+          </div>
+          <ul class="mt-4 text-sm text-slate-600 list-disc ml-5 space-y-1">
+            <li>Ganti Sendi Lutut</li>
+            <li>Sport Injury</li>
+            <li>Spine Center</li>
+          </ul>
+          <button class="mt-4 w-full py-2 rounded-xl bg-slate-100 hover:bg-brand-100 text-slate-700 hover:text-brand-800">Lihat Dokter</button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="p-5 rounded-2xl border border-slate-200 hover:shadow-soft transition bg-white">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl bg-brand-50 grid place-items-center">
+              <svg class="w-5 h-5 text-brand-700" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19.5 5.5c0 1.933-3.806 3.5-8.5 3.5S2.5 7.433 2.5 5.5 6.306 2 11 2s8.5 1.567 8.5 3.5Zm0 3.75c0 1.932-3.806 3.5-8.5 3.5S2.5 11.182 2.5 9.25V7.75C3.963 9.026 7.28 9.75 11 9.75s7.037-.724 8.5-2v1.5Zm0 3.75c0 1.933-3.806 3.5-8.5 3.5S2.5 14.933 2.5 13v-1.5c1.463 1.276 4.78 2 8.5 2s7.037-.724 8.5-2V13Z"/></svg>
+            </div>
+            <div>
+              <p class="font-semibold">Onkologi</p>
+              <p class="text-xs text-slate-500">Kanker</p>
+            </div>
+          </div>
+          <ul class="mt-4 text-sm text-slate-600 list-disc ml-5 space-y-1">
+            <li>Bedah Tumor</li>
+            <li>Kemoterapi</li>
+            <li>Radioterapi</li>
+          </ul>
+          <button class="mt-4 w-full py-2 rounded-xl bg-slate-100 hover:bg-brand-100 text-slate-700 hover:text-brand-800">Lihat Dokter</button>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="p-5 rounded-2xl border border-slate-200 hover:shadow-soft transition bg-white">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl bg-brand-50 grid place-items-center">
+              <svg class="w-5 h-5 text-brand-700" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.25 14.159c.49-.397.75-.82.75-1.259V6c0-1.657-4.03-3-9-3S3 4.343 3 6v6.9c0 .438.26.861.75 1.258C5.4 15.59 8.47 16.5 12 16.5s6.6-.91 8.25-2.341ZM3 17.25V14.9c1.65 1.431 4.72 2.35 8.25 2.35s6.6-.919 8.25-2.35v2.35c0 1.657-4.03 3-9 3s-9-1.343-9-3Z"/></svg>
+            </div>
+            <div>
+              <p class="font-semibold">Ginjal</p>
+              <p class="text-xs text-slate-500">Renal Care</p>
+            </div>
+          </div>
+          <ul class="mt-4 text-sm text-slate-600 list-disc ml-5 space-y-1">
+            <li>Transplantasi</li>
+            <li>Hemodialisis</li>
+            <li>Perawatan Kronis</li>
+          </ul>
+          <button class="mt-4 w-full py-2 rounded-xl bg-slate-100 hover:bg-brand-100 text-slate-700 hover:text-brand-800">Lihat Dokter</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layanan -->
+  <section id="layanan" class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <div class="aspect-[4/3] w-full bg-white rounded-3xl border border-slate-200 p-6 relative overflow-hidden">
+          <!-- IMAGE REPLACED -->
+          <img
+            src="https://www.ihhmalaysia-international.com/images/ihhinternationallibraries/articles/the-best-hospital-in-kuala-lumpur-becomes-the-ideal-choice-for-medical-treatment-banner.webp?sfvrsn=a0d78304_5"
+            alt="Rumah sakit Malaysia terbaik"
+            class="absolute inset-0 w-full h-full object-cover opacity-80"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6 text-white">
+            <p class="text-sm uppercase tracking-widest font-semibold">Mengapa Malaysia</p>
+            <h3 class="text-2xl font-bold">Teknologi Medis Maju, Tenaga Ahli Berpengalaman</h3>
+            <p class="mt-2 text-white/90">Biaya kompetitif, hasil perawatan yang terbukti, serta layanan ramah pasien Indonesia.</p>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Apa yang Kami Bantu?</h2>
+          <div class="mt-6 space-y-4">
+            <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+              <p class="font-semibold">Rekomendasi Dokter & Estimasi Biaya</p>
+              <p class="text-slate-600 text-sm mt-1">Bandingkan opsi rumah sakit, prosedur, dan biaya dari beberapa kota di Malaysia.</p>
+            </div>
+            <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+              <p class="font-semibold">Buat Janji & Cek Jadwal</p>
+              <p class="text-slate-600 text-sm mt-1">Kami atur jadwal konsultasi/operasi sesuai preferensi Anda.</p>
+            </div>
+            <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+              <p class="font-semibold">Penjemputan Bandara & Hotel</p>
+              <p class="text-slate-600 text-sm mt-1">Dari penjemputan, antar-jemput, hingga rekomendasi hotel dekat rumah sakit.</p>
+            </div>
+            <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+              <p class="font-semibold">Pendampingan Bahasa</p>
+              <p class="text-slate-600 text-sm mt-1">Interpreter berbahasa Indonesia untuk kenyamanan komunikasi.</p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex gap-3">
+            <a href="#form" class="px-5 py-3 rounded-xl bg-brand-600 text-white hover:bg-brand-700">Minta Rekomendasi</a>
+            <a href="#" class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:border-brand-500">Pelajari Proses</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimoni -->
+  <section id="testimoni" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Suara Pasien Kami</h2>
+          <p class="text-slate-600 mt-2">Cerita nyata dari pasien yang berobat ke Malaysia bersama MediSata+.</p>
+        </div>
+        <div class="hidden md:flex gap-2">
+          <button id="prev" class="h-10 w-10 rounded-xl border border-slate-200 grid place-items-center" aria-label="Sebelumnya">&#8592</button>
+          <button id="next" class="h-10 w-10 rounded-xl border border-slate-200 grid place-items-center" aria-label="Berikutnya">&#8594</button>
+        </div>
+      </div>
+
+      <div class="mt-8 overflow-hidden">
+        <div id="slider" class="flex gap-6 transition-transform duration-500">
+          <!-- Slide 1 -->
+          <div class="min-w-[80%] md:min-w-[48%] lg:min-w-[32%] p-6 rounded-2xl border border-slate-200 bg-white">
+            <div class="flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=200&auto=format&fit=crop" class="h-12 w-12 rounded-full object-cover" alt="pasien Rani"/>
+              <div>
+                <p class="font-semibold">Rani • Surabaya</p>
+                <p class="text-xs text-slate-500">Operasi Ortopedi</p>
+              </div>
+            </div>
+            <p class="mt-4 text-slate-700">“Prosesnya rapi dari rekomendasi hingga pulang. Biaya sesuai estimasi, dokter berpengalaman.”</p>
+          </div>
+          <!-- Slide 2 -->
+          <div class="min-w-[80%] md:min-w-[48%] lg:min-w-[32%] p-6 rounded-2xl border border-slate-200 bg-white">
+            <div class="flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" class="h-12 w-12 rounded-full object-cover" alt="pasien Arief"/>
+              <div>
+                <p class="font-semibold">Arief • Jakarta</p>
+                <p class="text-xs text-slate-500">Perawatan Jantung</p>
+              </div>
+            </div>
+            <p class="mt-4 text-slate-700">“Timnya komunikatif dan cepat. Janji dokter diatur sesuai jadwal kami. Sangat terbantu!”</p>
+          </div>
+          <!-- Slide 3 -->
+          <div class="min-w-[80%] md:min-w-[48%] lg:min-w-[32%] p-6 rounded-2xl border border-slate-200 bg-white">
+            <div class="flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&auto=format&fit=crop" class="h-12 w-12 rounded-full object-cover" alt="pasien Dewi"/>
+              <div>
+                <p class="font-semibold">Dewi • Medan</p>
+                <p class="text-xs text-slate-500">Onkologi</p>
+              </div>
+            </div>
+            <p class="mt-4 text-slate-700">“Pendampingan bahasa sangat membantu. Dari bandara sudah dijemput—nyaman sekali.”</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mitra & CTA Form -->
+  <section id="mitra" class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Dipercaya Mitra Kesehatan Terkemuka</h2>
+          <p class="text-slate-600 mt-2">Kolaborasi dengan jaringan rumah sakit dan asuransi terpercaya di Asia Tenggara.</p>
+          <div class="mt-6 grid grid-cols-3 sm:grid-cols-4 gap-4">
+            <div class="h-16 rounded-xl border border-slate-200 bg-white grid place-items-center text-slate-500 text-sm">Gleneagles</div>
+            <div class="h-16 rounded-xl border border-slate-200 bg-white grid place-items-center text-slate-500 text-sm">Prince Court</div>
+            <div class="h-16 rounded-xl border border-slate-200 bg-white grid place-items-center text-slate-500 text-sm">Sunway</div>
+            <div class="h-16 rounded-xl border border-slate-200 bg-white grid place-items-center text-slate-500 text-sm">Island Hosp.</div>
+            <div class="h-16 rounded-xl border border-slate-200 bg-white grid place-items-center text-slate-500 text-sm">Pantai Hosp.</div>
+            <div class="h-16 rounded-xl border border-slate-200 bg-white grid place-items-center text-slate-500 text-sm">KPJ</div>
+            <div class="h-16 rounded-xl border border-slate-200 bg-white grid place-items-center text-slate-500 text-sm">Columbia Asia</div>
+            <div class="h-16 rounded-xl border border-slate-200 bg-white grid place-items-center text-slate-500 text-sm">Adventist</div>
+          </div>
+        </div>
+
+        <div id="form" class="bg-white rounded-2xl border border-slate-200 p-6 lg:p-8">
+          <h3 class="text-xl font-semibold">Butuh rekomendasi dokter/RS & estimasi biaya?</h3>
+          <p class="text-slate-600 mt-1">Isi form, tim kami akan menghubungi Anda dalam 1×24 jam.</p>
+          <form class="mt-6 grid grid-cols-1 gap-4" onsubmit="event.preventDefault()">
+            <div>
+              <label class="text-sm text-slate-600">Nama</label>
+              <input type="text" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-400" placeholder="Nama lengkap"/>
+            </div>
+            <div>
+              <label class="text-sm text-slate-600">No. HP / WhatsApp</label>
+              <input type="tel" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-400" placeholder="08xxx"/>
+            </div>
+            <div>
+              <label class="text-sm text-slate-600">Email (opsional)</label>
+              <input type="email" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-400" placeholder="email@domain.com"/>
+            </div>
+            <div>
+              <label class="text-sm text-slate-600">Kebutuhan</label>
+              <textarea rows="4" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-400" placeholder="Ceritakan kondisi, rencana pemeriksaan, hasil penunjang (jika ada), lokasi rumah sakit yang diinginkan."></textarea>
+            </div>
+            <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-brand-600 text-white hover:bg-brand-700">Kirim</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-10">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-white font-bold">M+</span>
+            <span class="font-semibold">MediSata+</span>
+          </div>
+          <p class="mt-4 text-sm text-slate-400">Layanan perwakilan resmi untuk berobat ke Malaysia. Rekomendasi dokter, estimasi biaya, dan dukungan perjalanan.</p>
+        </div>
+        <div>
+          <p class="font-semibold">Perusahaan</p>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300">
+            <li><a href="#" class="hover:text-white">Tentang Kami</a></li>
+            <li><a href="#" class="hover:text-white">Karier</a></li>
+            <li><a href="#" class="hover:text-white">Kebijakan Privasi</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold">Layanan</p>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300">
+            <li>Rekomendasi Dokter</li>
+            <li>Buat Janji</li>
+            <li>Penjemputan Bandara</li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold">Kontak</p>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300">
+            <li>WhatsApp: +62-xxx-xxxx</li>
+            <li>Email: halo@medisataplus.id</li>
+            <li>Jl. Contoh No. 123, Jakarta</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-10 pt-6 border-t border-white/10 text-sm text-slate-400">© <span id="y"></span> MediSata+. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Floating Chat Button -->
+  <button id="fabChat" aria-label="Buka chat"
+    class="fixed bottom-6 right-6 z-50 h-14 w-14 rounded-full bg-brand-600 text-white shadow-xl grid place-items-center hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-200">
+    <!-- chat icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 3C6.477 3 2 6.94 2 11.8c0 2.53 1.292 4.805 3.35 6.354-.06.73-.33 1.98-1.198 3.22 0 0 1.735-.07 3.35-1.02 1.245.37 2.59.57 4.048.57 5.523 0 10-3.94 10-8.8S17.523 3 12 3z"/>
+    </svg>
+  </button>
+
+  <!-- Chat Popup -->
+  <div id="chatWidget" class="fixed bottom-24 right-6 z-50 w-[90vw] max-w-sm md:max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl transition-all duration-300 chat-hidden">
+    <div class="bg-gradient-to-r from-brand-700 to-brand-600 text-white p-3 rounded-t-2xl flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">💬</span>
+        <div>
+          <p class="text-sm font-semibold leading-tight">MediSata+ Live Chat</p>
+          <p class="text-xs text-white/80 leading-tight">Biasanya balas dalam beberapa menit</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button id="minChat" aria-label="Minimize" class="h-8 w-8 grid place-items-center rounded-lg hover:bg-white/10">—</button>
+        <button id="closeChat" aria-label="Tutup" class="h-8 w-8 grid place-items-center rounded-lg hover:bg-white/10">✕</button>
+      </div>
+    </div>
+
+    <div id="chatBody" class="p-4 h-72 overflow-y-auto space-y-3 text-sm">
+      <div class="flex items-start gap-2">
+        <div class="h-8 w-8 rounded-full bg-brand-100 text-brand-800 grid place-items-center text-xs">M+</div>
+        <div class="bg-slate-100 rounded-2xl rounded-tl-none px-3 py-2 max-w-[82%]">
+          Halo! Ada yang bisa kami bantu? Pilih cepat di bawah atau ketik pertanyaan.
+        </div>
+      </div>
+
+      <!-- Quick replies -->
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button data-quick="Saya butuh rekomendasi dokter" class="px-3 py-1.5 rounded-full text-xs border border-slate-300 hover:border-brand-500">Minta rekomendasi</button>
+        <button data-quick="Mau tanya estimasi biaya untuk tindakan" class="px-3 py-1.5 rounded-full text-xs border border-slate-300 hover:border-brand-500">Cek biaya</button>
+        <button data-quick="Saya ingin buat janji konsultasi" class="px-3 py-1.5 rounded-full text-xs border border-slate-300 hover:border-brand-500">Buat janji</button>
+      </div>
+    </div>
+
+    <form id="chatForm" class="p-3 border-t border-slate-200 flex items-center gap-2" onsubmit="event.preventDefault()">
+      <input id="chatInput" type="text" placeholder="Ketik pesan dan tekan Enter…" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-300" autocomplete="off" />
+      <button id="sendBtn" class="px-3 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700">Kirim</button>
+    </form>
+  </div>
+
+  <script>
+    // Mobile nav toggle
+    document.getElementById('menuBtn')?.addEventListener('click', () => {
+      const nav = document.getElementById('mobileNav');
+      nav.classList.toggle('hidden');
+    });
+
+    // Simple slider (testimonials)
+    const slider = document.getElementById('slider');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    let index = 0;
+    function updateSlider() {
+      const cardWidth = slider.children[0].getBoundingClientRect().width + 24; // gap
+      slider.style.transform = `translateX(${-index * cardWidth}px)`;
+    }
+    next?.addEventListener('click', () => {
+      index = Math.min(index + 1, slider.children.length - 1);
+      updateSlider();
+    });
+    prev?.addEventListener('click', () => {
+      index = Math.max(index - 1, 0);
+      updateSlider();
+    });
+
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Floating Chat
+    const fab = document.getElementById('fabChat');
+    const chat = document.getElementById('chatWidget');
+    const closeChat = document.getElementById('closeChat');
+    const minChat = document.getElementById('minChat');
+    const chatBody = document.getElementById('chatBody');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function openChat() {
+      chat.classList.remove('chat-hidden');
+      chat.classList.add('chat-show');
+      setTimeout(() => chatInput.focus(), 200);
+    }
+    function closeChatFn() {
+      chat.classList.add('chat-hidden');
+      chat.classList.remove('chat-show');
+    }
+
+    fab.addEventListener('click', () => {
+      if (chat.classList.contains('chat-show')) {
+        closeChatFn();
+      } else {
+        openChat();
+      }
+    });
+    closeChat.addEventListener('click', closeChatFn);
+    minChat.addEventListener('click', () => chat.classList.toggle('chat-hidden'));
+
+    // Quick reply chips
+    chatBody.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-quick]');
+      if (!btn) return;
+      chatInput.value = btn.getAttribute('data-quick');
+      chatInput.focus();
+    });
+
+    // Send message
+    function appendMessage(text, from = 'user') {
+      const wrap = document.createElement('div');
+      wrap.className = 'flex items-end gap-2 ' + (from === 'user' ? 'justify-end' : '');
+      const bubble = document.createElement('div');
+      bubble.className = (from === 'user'
+        ? 'bg-brand-600 text-white'
+        : 'bg-slate-100 text-slate-800') + ' px-3 py-2 rounded-2xl max-w-[82%] ' + (from === 'user' ? 'rounded-br-none' : 'rounded-bl-none');
+      bubble.textContent = text;
+      if (from !== 'user') {
+        const avatar = document.createElement('div');
+        avatar.className = 'h-8 w-8 rounded-full bg-brand-100 text-brand-800 grid place-items-center text-xs';
+        avatar.textContent = 'M+';
+        wrap.appendChild(avatar);
+      }
+      wrap.appendChild(bubble);
+      chatBody.appendChild(wrap);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function autoReply(userText) {
+      // VERY simple demo bot
+      let reply = 'Terima kasih! Admin kami akan segera menghubungi Anda.';
+      if (/rekomendasi|dokter/i.test(userText)) reply = 'Siap. Sebutkan keluhan dan kota tujuan (KL/Penang) agar kami rekomendasikan dokter & RS.';
+      else if (/biaya|estimasi/i.test(userText)) reply = 'Untuk estimasi biaya, mohon tulis prosedur/diagnosis dan kirim hasil penunjang (jika ada).';
+      else if (/janji|appointment|jadwal/i.test(userText)) reply = 'Bisa. Tulis tanggal yang diinginkan, kami cek ketersediaan dokter.';
+      setTimeout(() => appendMessage(reply, 'bot'), 600);
+    }
+
+    chatForm.addEventListener('submit', () => {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      appendMessage(text, 'user');
+      chatInput.value = '';
+      autoReply(text);
+    });
+
+    sendBtn.addEventListener('click', () => chatForm.dispatchEvent(new Event('submit')));
+
+    // Open chat if URL has ?chat=open
+    if (new URLSearchParams(location.search).get('chat') === 'open') openChat();
+  </script>
+</body>
+</html>

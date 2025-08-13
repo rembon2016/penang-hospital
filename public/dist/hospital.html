@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daftar Rumah Sakit — MediSata+</title>
+  <meta name="description" content="Daftar rumah sakit terkemuka di Malaysia — cari, filter, dan lihat detail dengan cepat.">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    /* Tailwind theme extension (brand colors & shadows) */
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", "sans-serif"]
+          },
+          colors: {
+            brand: {
+              50: '#e9fbf9',
+              100: '#c9f6f0',
+              200: '#96eee3',
+              300: '#5de2d3',
+              400: '#2dd3c0',
+              500: '#13b6a4',
+              600: '#0e9286',
+              700: '#0f756d',
+              800: '#115e59',
+              900: '#0f4a46'
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(2,132,199,0.12)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .dot { position:absolute; border-radius:9999px; opacity:.12; filter: blur(20px); }
+    .card-hover:hover { box-shadow: 0 12px 30px rgba(2,132,199,0.12); transform: translateY(-4px); transition: all .18s ease; }
+    /* chat animations */
+    .chat-hidden { transform: translateY(10px) scale(.98); opacity:0; pointer-events:none; }
+    .chat-show { transform: translateY(0) scale(1); opacity:1; pointer-events:auto; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- Header (same style as main) -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-3">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-white font-bold">M+</span>
+          <span class="font-semibold text-slate-900">MediSata+</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#" class="hover:text-brand-600">Beranda</a>
+          <a href="#" class="hover:text-brand-600">Layanan</a>
+          <a href="#" class="hover:text-brand-600">Daftar RS</a>
+          <a href="#" class="hover:text-brand-600">Kontak</a>
+        </nav>
+        <div class="hidden md:flex items-center gap-3">
+          <a href="#form" class="px-4 py-2 rounded-xl border border-slate-300 hover:border-brand-500">Tanya Admin</a>
+          <a href="#form" class="px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-soft">Butuh Rekomendasi?</a>
+        </div>
+        <button id="menuBtn" class="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-xl border border-slate-200" aria-label="menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M3.75 5.25A.75.75 0 0 1 4.5 4.5h15a.75.75 0 0 1 0 1.5h-15a.75.75 0 0 1-.75-.75Zm0 7.5a.75.75 0 0 1 .75-.75h15a.75.75 0 0 1 0 1.5h-15a.75.75 0 0 1-.75-.75Zm.75 6.75a.75.75 0 0 0 0 1.5h15a.75.75 0 0 0 0-1.5h-15Z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+      <div id="mobileNav" class="md:hidden hidden pb-4">
+        <div class="flex flex-col gap-2 text-sm">
+          <a href="#" class="py-2">Beranda</a>
+          <a href="#" class="py-2">Layanan</a>
+          <a href="#" class="py-2">Daftar RS</a>
+          <a href="#" class="py-2">Kontak</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO / BANNER (consistent with previous design) -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-brand-600 via-brand-500 to-brand-400"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+      <div class="grid lg:grid-cols-2 gap-8 items-center">
+        <div class="text-white">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase bg-white/10 px-3 py-1 rounded-full mb-4">Daftar Rumah Sakit • Malaysia</span>
+          <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">Pilih Rumah Sakit Terbaik untuk Perawatan Anda</h1>
+          <p class="mt-3 text-white/90 max-w-lg">Bandingkan fasilitas, spesialis, dan estimasi biaya dari rumah sakit unggulan di Malaysia. Filter cepat dan lihat detail masing-masing rumah sakit.</p>
+
+          <div class="mt-6 bg-white rounded-2xl p-3 shadow-soft max-w-2xl">
+            <form class="grid md:grid-cols-3 gap-3" onsubmit="event.preventDefault()">
+              <div class="col-span-2">
+                <label class="text-xs font-medium text-slate-600">Cari Rumah Sakit</label>
+                <input id="search" type="search" placeholder="Nama / kota / layanan (contoh: Pantai, Kuala Lumpur, jantung)" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-400 focus:outline-none">
+              </div>
+              <div>
+                <label class="text-xs font-medium text-slate-600">Kota</label>
+                <select id="cityFilter" class="mt-1 w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-400">
+                  <option value="">Semua Kota</option>
+                </select>
+              </div>
+              <div class="md:col-span-3 flex gap-3">
+                <button id="resetFilters" type="button" class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:border-brand-400">Reset</button>
+                <button id="searchBtn" class="flex-1 px-4 py-3 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700">Cari Rumah Sakit</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="dot -top-10 -left-10 w-40 h-40 bg-teal-200"></div>
+          <div class="dot -bottom-8 -right-12 w-48 h-48 bg-cyan-200"></div>
+          <img src="https://www.ihhmalaysia-international.com/images/ihhinternationallibraries/articles/best-hospital-kl-banner.webp?sfvrsn=3e03894_5"
+            alt="Banner Rumah Sakit Malaysia"
+            class="relative rounded-3xl shadow-2xl ring-1 ring-white/50 object-cover w-full h-60 md:h-80"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROL BAR (filters + sort) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="text-sm text-slate-600">Filter:</div>
+        <div>
+          <select id="typeFilter" class="rounded-xl border border-slate-200 px-3 py-2 text-sm">
+            <option value="">Semua Tipe</option>
+            <option value="internasional">Internasional</option>
+            <option value="umum">Rumah Sakit Umum</option>
+            <option value="spesialis">Spesialis</option>
+          </select>
+        </div>
+        <div>
+          <select id="sortBy" class="rounded-xl border border-slate-200 px-3 py-2 text-sm">
+            <option value="relevance">Relevansi</option>
+            <option value="rating_desc">Rating Tertinggi</option>
+            <option value="rating_asc">Rating Terendah</option>
+            <option value="name_asc">Nama A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="text-sm text-slate-600">Menampilkan <span id="resultCount" class="font-semibold">0</span> hasil</div>
+        <div>
+          <button id="gridView" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">Grid</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIST / GRID of HOSPITAL CARDS -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+    <div id="listWrapper" class="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- JS will render cards here -->
+    </div>
+
+    <!-- Pagination -->
+    <div class="mt-8 flex items-center justify-center gap-3">
+      <button id="prevPage" class="px-3 py-2 rounded-xl border border-slate-200 bg-white">Prev</button>
+      <div class="text-sm text-slate-600">Halaman <span id="currentPage">1</span> dari <span id="totalPages">1</span></div>
+      <button id="nextPage" class="px-3 py-2 rounded-xl border border-slate-200 bg-white">Next</button>
+    </div>
+  </main>
+
+  <!-- DETAIL MODAL -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 px-4">
+    <div class="bg-white rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between p-4 border-b">
+        <h3 id="modalTitle" class="text-lg font-semibold">Detail Rumah Sakit</h3>
+        <button id="closeModal" class="px-3 py-1 rounded-lg hover:bg-slate-100">✕</button>
+      </div>
+      <div class="p-4 grid md:grid-cols-3 gap-4">
+        <div class="md:col-span-2">
+          <img id="modalImage" src="" alt="hospital" class="w-full h-64 object-cover rounded-xl shadow" />
+          <div class="mt-4 space-y-3 text-sm text-slate-700" id="modalBody">
+            <!-- content injected -->
+          </div>
+        </div>
+        <aside class="md:col-span-1 bg-slate-50 p-4 rounded-xl">
+          <div class="text-sm text-slate-600">Kontak</div>
+          <div class="mt-2 text-slate-800 font-medium" id="modalPhone">-</div>
+          <div class="mt-3 text-sm text-slate-600">Alamat</div>
+          <div class="mt-1 text-sm" id="modalAddress">-</div>
+          <div class="mt-4">
+            <a id="modalWebsite" href="#" target="_blank" class="inline-block px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700">Kunjungi Website</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer (same style) -->
+  <footer class="bg-slate-900 text-slate-200 py-10 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-white font-bold">M+</span>
+            <span class="font-semibold">MediSata+</span>
+          </div>
+          <p class="mt-3 text-sm text-slate-400">Perwakilan resmi untuk berobat ke Malaysia. Kami bantu rekomendasi dokter & rumah sakit, estimasi biaya, dan pendampingan perjalanan.</p>
+        </div>
+        <div>
+          <p class="font-semibold">Perusahaan</p>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300">
+            <li><a href="#" class="hover:text-white">Tentang Kami</a></li>
+            <li><a href="#" class="hover:text-white">Karier</a></li>
+            <li><a href="#" class="hover:text-white">Kebijakan Privasi</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold">Layanan</p>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300">
+            <li>Rekomendasi Dokter</li>
+            <li>Buat Janji</li>
+            <li>Penjemputan Bandara</li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold">Kontak</p>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300">
+            <li>WhatsApp: +62-xxx-xxxx</li>
+            <li>Email: halo@medisataplus.id</li>
+            <li>Jl. Contoh No. 123, Jakarta</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-white/10 text-sm text-slate-400">© <span id="year"></span> MediSata+. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Floating Chat Button & Widget (same style as previous) -->
+  <button id="fabChat" aria-label="Buka chat"
+    class="fixed bottom-6 right-6 z-50 h-14 w-14 rounded-full bg-brand-600 text-white shadow-xl grid place-items-center hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-200">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.477 3 2 6.94 2 11.8c0 2.53 1.292 4.805 3.35 6.354-.06.73-.33 1.98-1.198 3.22 0 0 1.735-.07 3.35-1.02 1.245.37 2.59.57 4.048.57 5.523 0 10-3.94 10-8.8S17.523 3 12 3z"/></svg>
+  </button>
+
+  <div id="chatWidget" class="fixed bottom-24 right-6 z-50 w-[90vw] max-w-sm md:max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl transition-all duration-300 chat-hidden">
+    <div class="bg-gradient-to-r from-brand-700 to-brand-600 text-white p-3 rounded-t-2xl flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">💬</span>
+        <div>
+          <p class="text-sm font-semibold leading-tight">MediSata+ Live Chat</p>
+          <p class="text-xs text-white/80 leading-tight">Biasanya balas dalam beberapa menit</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button id="minChat" class="h-8 w-8 grid place-items-center rounded-lg hover:bg-white/10" aria-label="minimize">—</button>
+        <button id="closeChat" class="h-8 w-8 grid place-items-center rounded-lg hover:bg-white/10" aria-label="close">✕</button>
+      </div>
+    </div>
+
+    <div id="chatBody" class="p-4 h-72 overflow-y-auto space-y-3 text-sm">
+      <div class="flex items-start gap-2">
+        <div class="h-8 w-8 rounded-full bg-brand-100 text-brand-800 grid place-items-center text-xs">M+</div>
+        <div class="bg-slate-100 rounded-2xl rounded-tl-none px-3 py-2 max-w-[82%]">
+          Halo! Ada yang bisa kami bantu? Pilih cepat di bawah atau ketik pertanyaan.
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button data-quick="Saya butuh rekomendasi dokter" class="px-3 py-1.5 rounded-full text-xs border border-slate-300 hover:border-brand-500">Minta rekomendasi</button>
+        <button data-quick="Mau tanya estimasi biaya untuk tindakan" class="px-3 py-1.5 rounded-full text-xs border border-slate-300 hover:border-brand-500">Cek biaya</button>
+        <button data-quick="Saya ingin buat janji konsultasi" class="px-3 py-1.5 rounded-full text-xs border border-slate-300 hover:border-brand-500">Buat janji</button>
+      </div>
+    </div>
+
+    <form id="chatForm" class="p-3 border-t border-slate-200 flex items-center gap-2" onsubmit="event.preventDefault()">
+      <input id="chatInput" type="text" placeholder="Ketik pesan dan tekan Enter…" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-300" autocomplete="off" />
+      <button id="sendBtn" class="px-3 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700">Kirim</button>
+    </form>
+  </div>
+
+  <!-- SCRIPT: Data rendering, filtering, pagination, chat -->
+  <script>
+    // Utilities
+    const qs = sel => document.querySelector(sel);
+    const qsa = sel => Array.from(document.querySelectorAll(sel));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Toggle mobile nav
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      qs('#mobileNav').classList.toggle('hidden');
+    });
+
+    // Demo hospital data (client-side). Tambah/edit sesuai kebutuhan.
+    const hospitals = [
+      {
+        id: 1,
+        name: "Pantai Hospital Kuala Lumpur",
+        city: "Kuala Lumpur",
+        type: "internasional",
+        rating: 4.6,
+        reviews: 2400,
+        image: "https://images.unsplash.com/photo-1586773860413-3a9d9111b7a6?q=80&w=1200&auto=format&fit=crop",
+        summary: "Fasilitas komprehensif, pusat bedah dan perawatan jantung.",
+        phone: "+60-3-2911-7088",
+        address: "No. 8, Jalan Bukit Pantai, Kuala Lumpur",
+        website: "https://www.pantai.com.my",
+        services: ["Cardiology","Oncology","Orthopedics"]
+      },
+      {
+        id: 2,
+        name: "Gleneagles Hospital Penang",
+        city: "Penang",
+        type: "internasional",
+        rating: 4.5,
+        reviews: 1200,
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1200&auto=format&fit=crop",
+        summary: "Rumah sakit terkemuka dengan layanan internasional.",
+        phone: "+60-4-222 0000",
+        address: "Gleneagles, Penang",
+        website: "https://www.gleneagles.com.my",
+        services: ["General Surgery","Maternity","Nephrology"]
+      },
+      {
+        id: 3,
+        name: "KPJ Ampang Puteri Specialist Hospital",
+        city: "Kuala Lumpur",
+        type: "spesialis",
+        rating: 4.3,
+        reviews: 800,
+        image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1200&auto=format&fit=crop",
+        summary: "Jaringan KPJ dengan fasilitas lengkap untuk spesialisasi tertentu.",
+        phone: "+60-3-4257 0099",
+        address: "Ampang, Kuala Lumpur",
+        website: "https://www.kpjhealth.com.my",
+        services: ["Orthopedics","ENT","Ophthalmology"]
+      },
+      {
+        id: 4,
+        name: "Sunway Medical Centre",
+        city: "Kuala Lumpur",
+        type: "internasional",
+        rating: 4.7,
+        reviews: 3100,
+        image: "https://images.unsplash.com/photo-1528977695568-1a862c8b1a11?q=80&w=1200&auto=format&fit=crop",
+        summary: "Pusat medis maju dengan layanan bedah dan onkologi.",
+        phone: "+60-3-9545 2626",
+        address: "No. 5, Jalan Lagoon Selatan, Bandar Sunway",
+        website: "https://www.sunwaymedical.com",
+        services: ["Oncology","Cardio","Surgery"]
+      },
+      {
+        id: 5,
+        name: "Prince Court Medical Centre",
+        city: "Kuala Lumpur",
+        type: "internasional",
+        rating: 4.4,
+        reviews: 950,
+        image: "https://images.unsplash.com/photo-1593062099046-1f3b1f3f9b50?q=80&w=1200&auto=format&fit=crop",
+        summary: "Rumah sakit eksklusif dengan fokus pada kenyamanan pasien internasional.",
+        phone: "+60-3-2164 5100",
+        address: "No. 2, Jalan Kia Peng, Kuala Lumpur",
+        website: "https://www.princecourt.com",
+        services: ["Cardiology","Cosmetic Surgery","Fertility"]
+      },
+      {
+        id: 6,
+        name: "Island Hospital Penang",
+        city: "Penang",
+        type: "umum",
+        rating: 4.2,
+        reviews: 600,
+        image: "https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=1200&auto=format&fit=crop",
+        summary: "Pelayanan umum dan rawat jalan yang baik untuk pasien internasional dan domestik.",
+        phone: "+60-4-222 9444",
+        address: "Penang Island",
+        website: "https://www.islandhospital.com.my",
+        services: ["General Medicine","Paediatrics","Diagnostics"]
+      }
+    ];
+
+    // State
+    let state = {
+      query: '',
+      city: '',
+      type: '',
+      sortBy: 'relevance',
+      page: 1,
+      perPage: 6
+    };
+
+    // Populate city filter
+    function populateCities() {
+      const cities = [...new Set(hospitals.map(h => h.city))].sort();
+      const sel = qs('#cityFilter');
+      cities.forEach(c => {
+        const op = document.createElement('option'); op.value = c; op.textContent = c;
+        sel.appendChild(op);
+      });
+    }
+
+    // Render cards
+    function render() {
+      const wrapper = qs('#listWrapper');
+      wrapper.innerHTML = '';
+
+      // Filter
+      let results = hospitals.filter(h => {
+        const q = state.query.trim().toLowerCase();
+        const matchesQ = !q || [h.name, h.city, h.summary, (h.services || []).join(' ')].join(' ').toLowerCase().includes(q);
+        const matchesCity = !state.city || h.city === state.city;
+        const matchesType = !state.type || h.type === state.type;
+        return matchesQ && matchesCity && matchesType;
+      });
+
+      // Sort
+      if (state.sortBy === 'rating_desc') results.sort((a,b)=>b.rating-a.rating);
+      else if (state.sortBy === 'rating_asc') results.sort((a,b)=>a.rating-b.rating);
+      else if (state.sortBy === 'name_asc') results.sort((a,b)=>a.name.localeCompare(b.name));
+      // else keep original order (relevance)
+
+      // Pagination
+      const total = results.length;
+      const totalPages = Math.max(1, Math.ceil(total / state.perPage));
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * state.perPage;
+      const pageData = results.slice(start, start + state.perPage);
+
+      // Render each card
+      pageData.forEach(h => {
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl border border-slate-200 overflow-hidden card-hover';
+        card.innerHTML = `
+          <div class="w-full h-44 md:h-48 relative">
+            <img src="${h.image}" alt="${h.name}" class="absolute inset-0 w-full h-full object-cover"/>
+          </div>
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-semibold text-slate-900">${h.name}</h3>
+                <p class="text-xs text-slate-500 mt-1">${h.city} • ${h.type === 'internasional' ? 'Internasional' : h.type.charAt(0).toUpperCase() + h.type.slice(1)}</p>
+              </div>
+              <div class="text-right">
+                <div class="text-sm font-semibold text-slate-800">${h.rating.toFixed(1)} ★</div>
+                <div class="text-xs text-slate-500">${h.reviews} ulasan</div>
+              </div>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">${h.summary}</p>
+            <div class="mt-4 flex items-center gap-2 flex-wrap">
+              ${ (h.services||[]).slice(0,3).map(s => `<span class="text-xs px-2 py-1 rounded-full border border-slate-200 text-slate-600">${s}</span>`).join('') }
+            </div>
+            <div class="mt-4 flex items-center gap-3">
+              <button data-id="${h.id}" class="detailBtn inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm hover:bg-brand-50">Lihat Detail</button>
+              <a href="${h.website}" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 text-white text-sm hover:bg-brand-700">Website</a>
+            </div>
+          </div>
+        `;
+        wrapper.appendChild(card);
+      });
+
+      // Update counts & pagination UI
+      qs('#resultCount').textContent = total;
+      qs('#currentPage').textContent = state.page;
+      qs('#totalPages').textContent = totalPages;
+      qs('#prevPage').disabled = state.page <= 1;
+      qs('#nextPage').disabled = state.page >= totalPages;
+
+      // Attach detail listeners
+      qsa('.detailBtn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = Number(e.currentTarget.getAttribute('data-id'));
+          openModal(hospitals.find(h => h.id === id));
+        });
+      });
+    }
+
+    // Event binders
+    function bindEvents() {
+      // Debounced search
+      let debounce;
+      qs('#search').addEventListener('input', (e) => {
+        clearTimeout(debounce);
+        debounce = setTimeout(() => {
+          state.query = e.target.value;
+          state.page = 1;
+          render();
+        }, 250);
+      });
+
+      qs('#cityFilter').addEventListener('change', (e) => {
+        state.city = e.target.value;
+        state.page = 1;
+        render();
+      });
+
+      qs('#typeFilter').addEventListener('change', (e) => {
+        state.type = e.target.value;
+        state.page = 1;
+        render();
+      });
+
+      qs('#sortBy').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        render();
+      });
+
+      qs('#resetFilters').addEventListener('click', () => {
+        state = {...state, query:'', city:'', type:'', sortBy:'relevance', page:1};
+        qs('#search').value = '';
+        qs('#cityFilter').value = '';
+        qs('#typeFilter').value = '';
+        qs('#sortBy').value = 'relevance';
+        render();
+      });
+
+      qs('#searchBtn').addEventListener('click', () => { state.page = 1; render(); });
+
+      qs('#prevPage').addEventListener('click', () => { if (state.page > 1) { state.page--; render(); } });
+      qs('#nextPage').addEventListener('click', () => { state.page++; render(); });
+
+      // Modal
+      qs('#closeModal').addEventListener('click', closeModal);
+      qs('#detailModal').addEventListener('click', (e) => { if (e.target === qs('#detailModal')) closeModal(); });
+
+      // Grid view placeholder (kept for future)
+      qs('#gridView').addEventListener('click', () => { /* no-op: default grid */ });
+
+      // Chat widget events
+      const fab = qs('#fabChat'), chat = qs('#chatWidget'), closeChat = qs('#closeChat'), minChat = qs('#minChat');
+      fab.addEventListener('click', () => {
+        if (chat.classList.contains('chat-show')) closeChatFn(); else openChat();
+      });
+      closeChat.addEventListener('click', closeChatFn);
+      minChat.addEventListener('click', () => chat.classList.toggle('chat-hidden'));
+
+      qs('#chatBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-quick]');
+        if (!btn) return;
+        qs('#chatInput').value = btn.getAttribute('data-quick');
+        qs('#chatInput').focus();
+      });
+
+      qs('#chatForm').addEventListener('submit', () => {
+        const text = qs('#chatInput').value.trim();
+        if (!text) return;
+        appendMessage(text, 'user'); qs('#chatInput').value = '';
+        autoReply(text);
+      });
+      qs('#sendBtn').addEventListener('click', () => qs('#chatForm').dispatchEvent(new Event('submit')));
+    }
+
+    // Modal functions
+    function openModal(h) {
+      qs('#modalTitle').textContent = h.name;
+      qs('#modalImage').src = h.image;
+      qs('#modalPhone').textContent = h.phone;
+      qs('#modalAddress').textContent = h.address;
+      qs('#modalWebsite').href = h.website;
+      qs('#modalBody').innerHTML = `
+        <div><strong>Ringkasan:</strong><p class="mt-1">${h.summary}</p></div>
+        <div><strong class="mt-2 block">Layanan Utama:</strong><p class="mt-1">${(h.services||[]).join(', ')}</p></div>
+        <div class="mt-3 text-sm text-slate-600"><strong>Rating:</strong> ${h.rating} ★ (${h.reviews} ulasan)</div>
+      `;
+      qs('#detailModal').classList.remove('hidden');
+      qs('#detailModal').classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      qs('#detailModal').classList.add('hidden');
+      qs('#detailModal').classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Chat widget behavior (same as page)
+    function openChat() {
+      const chat = qs('#chatWidget');
+      chat.classList.remove('chat-hidden'); chat.classList.add('chat-show');
+      setTimeout(()=>qs('#chatInput').focus(),200);
+    }
+    function closeChatFn() {
+      const chat = qs('#chatWidget');
+      chat.classList.add('chat-hidden'); chat.classList.remove('chat-show');
+    }
+    function appendMessage(text, from = 'bot') {
+      const wrap = document.createElement('div');
+      wrap.className = 'flex items-start gap-2 ' + (from === 'user' ? 'justify-end' : '');
+      const bubble = document.createElement('div');
+      bubble.className = (from === 'user' ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-800') + ' px-3 py-2 rounded-2xl max-w-[82%] ' + (from === 'user' ? 'rounded-br-none' : 'rounded-bl-none');
+      bubble.textContent = text;
+      if (from !== 'user') {
+        const avatar = document.createElement('div');
+        avatar.className = 'h-8 w-8 rounded-full bg-brand-100 text-brand-800 grid place-items-center text-xs';
+        avatar.textContent = 'M+';
+        wrap.appendChild(avatar);
+      }
+      wrap.appendChild(bubble);
+      qs('#chatBody').appendChild(wrap);
+      qs('#chatBody').scrollTop = qs('#chatBody').scrollHeight;
+    }
+    function autoReply(userText) {
+      let reply = 'Terima kasih! Tim kami akan menghubungi Anda segera.';
+      if (/rekomendasi|dokter/i.test(userText)) reply = 'Silakan sebutkan keluhan & kota tujuan agar kami dapat merekomendasikan dokter/RS yang tepat.';
+      else if (/biaya|estimasi/i.test(userText)) reply = 'Untuk estimasi biaya, tolong sebutkan tindakan atau hasil pemeriksaan (jika ada).';
+      else if (/janji|appointment|jadwal/i.test(userText)) reply = 'Sebutkan tanggal preferensi Anda, kami cek ketersediaan dokter.';
+      setTimeout(()=>appendMessage(reply,'bot'),700);
+    }
+
+    // Init
+    (function init(){
+      populateCities();
+      bindEvents();
+      render();
+      // If URL contains ?chat=open open chat
+      if (new URLSearchParams(location.search).get('chat') === 'open') openChat();
+    })();
+  </script>
+</body>
+</html>
